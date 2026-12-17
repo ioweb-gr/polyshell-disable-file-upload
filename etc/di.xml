@@ -1,6 +1,10 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Customer\Controller\Address\File\Upload">
+        <plugin name="ioweb_polyshell_block_customer_address_upload"
+                type="Ioweb\PolyshellDisableFileUpload\Plugin\BlockCustomerAddressUpload"/>
+    </type>
     <type name="Magento\Catalog\Model\CustomOptions\CustomOption">
         <plugin name="ioweb_disable_file_custom_option_api"
                 type="Ioweb\PolyshellDisableFileUpload\Plugin\DisableApiFileCustomOption"/>

@@ -4,10 +4,9 @@ Temporary Magento 2 hardening module that mitigates PolyShell-style abuse until 
 
 ## What it provides
 
-The module includes three practical protections:
-
 - A hard block for file custom option uploads.
 - A narrower image-extension-only mitigation inspired by [Mark Shust's workaround](https://github.com/markshust/magento-polyshell-patch).
+- An HTTP 403 response from the customer address file upload controller. This block is active whenever the module is enabled, independently of the settings below.
 - A CLI command to scan and optionally clear files from `pub/media/custom_options`.
 
 ## Admin configuration
@@ -73,5 +72,6 @@ bin/magento cache:flush
 ## Notes
 
 - This module is a temporary mitigation, not a replacement for upgrading Magento.
-- Keep web server protections on `/media/custom_options/` in place even with this module installed.
+- Keep web server protections on `/media/custom_options/` and `/media/customer_address/` in place. The controller block does not remove existing files or restrict direct access to them.
+- This package includes the customer address upload block from `Ioweb_DisableCustomerAddressUpload`. Sites with the standalone module can remove it after verifying the block in the combined module.
 - If your store genuinely uses file custom options, test carefully before enabling the hard block mode.

@@ -1,6 +1,6 @@
 {
   "name": "ioweb-gr/polyshell-disable-file-upload",
-  "description": "Magento 2 module that disables file custom option uploads as a temporary PolyShell mitigation.",
+  "description": "Magento 2 hardening for product file options, API image uploads, and customer address file uploads.",
   "type": "magento2-module",
   "license": [
     "OSL-3.0",
@@ -15,7 +15,8 @@
     }
   },
   "require": {
-    "php": ">=7.4"
+    "php": ">=7.4",
+    "magento/module-customer": "^102.0 || ^103.0"
   },
   "version": "1.0.6"
 }
