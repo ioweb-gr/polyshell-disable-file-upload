@@ -18,5 +18,5 @@
     "php": ">=7.4",
     "magento/module-customer": "^102.0 || ^103.0"
   },
-  "version": "1.0.6"
+  "version": "1.1.0"
 }
